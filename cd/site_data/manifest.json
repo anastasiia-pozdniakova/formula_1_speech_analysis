@@ -1,0 +1,254 @@
+{
+  "built": "2026-12-15T23:51:28",
+  "source": "MikCil/f1-team-radio, url: https://huggingface.co/datasets/MikCil/f1-team-radio,  CC BY 4.0 License.",
+  "n_drivers": 43,
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2023,
+    2024,
+    2025
+  ],
+  "years_missing": [
+    2022
+  ],
+  "years_incomplete": [
+    2020
+  ],
+  "races_per_year": {
+    "2018": 21,
+    "2019": 21,
+    "2020": 17,
+    "2021": 22,
+    "2023": 21,
+    "2024": 24,
+    "2025": 23
+  },
+  "speaker_detection": {
+    "accuracy": 0.75,
+    "n_checked": 140,
+    "method": "правила по тексту + сглаживание по порядку предложений в реплике"
+  },
+  "params": {
+    "top": {
+      "career": {
+        "count": 200,
+        "key": 150
+      },
+      "year": {
+        "count": 100,
+        "key": 60
+      }
+    },
+    "top_colloc": {
+      "count": 100,
+      "key": 60
+    },
+    "min_pmi": 3,
+    "min_ll": 10,
+    "top_mentions": {
+      "count": 40,
+      "key": 20
+    },
+    "examples_per_item": 2,
+    "max_share_examples": 0.5,
+    "seed": 42
+  },
+  "files": {
+    "drivers.parquet": {
+      "rows": 43,
+      "columns": [
+        "driver_id",
+        "first_year",
+        "last_year",
+        "words",
+        "first_name",
+        "surname",
+        "full_name",
+        "country",
+        "tier_total",
+        "tier_by_year",
+        "words_by_year",
+        "words_D",
+        "tier_D",
+        "words_by_year_D",
+        "tier_by_year_D",
+        "words_E",
+        "tier_E",
+        "words_by_year_E",
+        "tier_by_year_E",
+        "team_by_year",
+        "rank"
+      ],
+      "size_mb": 0.02
+    },
+    "word_stats.parquet": {
+      "rows": 36395,
+      "columns": [
+        "driver_id",
+        "year",
+        "lemma",
+        "pos_main",
+        "n",
+        "per10k",
+        "content_words",
+        "G2",
+        "log_ratio",
+        "p",
+        "direction",
+        "subset",
+        "scope"
+      ],
+      "size_mb": 0.82
+    },
+    "colloc_stats.parquet": {
+      "rows": 12567,
+      "columns": [
+        "driver_id",
+        "year",
+        "ngram",
+        "count",
+        "per10k",
+        "total_ngrams",
+        "G2",
+        "log_ratio",
+        "p",
+        "direction",
+        "subset",
+        "scope",
+        "n_words",
+        "pmi",
+        "ll",
+        "tscore"
+      ],
+      "size_mb": 0.29
+    },
+    "mentions.parquet": {
+      "rows": 5060,
+      "columns": [
+        "driver_id",
+        "year",
+        "category",
+        "entity_id",
+        "count",
+        "per10k",
+        "share",
+        "total_in_category",
+        "G2",
+        "log_ratio",
+        "p",
+        "direction",
+        "relation_main",
+        "subset",
+        "scope",
+        "entity_name"
+      ],
+      "size_mb": 0.1
+    },
+    "self_mentions.parquet": {
+      "rows": 421,
+      "columns": [
+        "driver_id",
+        "count",
+        "alpha_words",
+        "per10k",
+        "year",
+        "subset",
+        "scope"
+      ],
+      "size_mb": 0.01
+    },
+    "morph_stats.parquet": {
+      "rows": 605,
+      "columns": [
+        "driver_id",
+        "n_tokens",
+        "n_words",
+        "n_sents",
+        "share_q",
+        "share_excl",
+        "share_imper",
+        "pos_NOUN",
+        "pos_VERB",
+        "pos_ADJ",
+        "pos_ADV",
+        "pos_PRON",
+        "pos_AUX",
+        "pos_ADP",
+        "pos_DET",
+        "pos_INTJ",
+        "pos_NUM",
+        "pos_PROPN",
+        "pos_PART",
+        "pos_CCONJ",
+        "pos_SCONJ",
+        "n_finite",
+        "ttr",
+        "past_share",
+        "modal_per1000",
+        "first_per1000",
+        "second_per1000",
+        "we_per1000",
+        "mean_sent_len",
+        "year",
+        "subset",
+        "scope"
+      ],
+      "size_mb": 0.09
+    },
+    "filler_stats.parquet": {
+      "rows": 7452,
+      "columns": [
+        "driver_id",
+        "filler",
+        "n",
+        "alpha_words",
+        "per10k",
+        "year",
+        "subset",
+        "scope"
+      ],
+      "size_mb": 0.04
+    },
+    "examples.parquet": {
+      "rows": 34034,
+      "columns": [
+        "kind",
+        "driver_id",
+        "item",
+        "sent_id",
+        "start",
+        "end",
+        "speaker",
+        "total"
+      ],
+      "size_mb": 0.24
+    },
+    "example_sentences.parquet": {
+      "rows": 20896,
+      "columns": [
+        "sent_id",
+        "grand_prix",
+        "year",
+        "prev",
+        "text",
+        "next"
+      ],
+      "size_mb": 0.99
+    }
+  },
+  "glossary": {
+    "per10k": "частота на 10 000 слов канала (слов гонщика и инженера вместе или выбранного режима)",
+    "G2": "log-likelihood (keyness): насколько слово характерно для гонщика по сравнению с остальными. Порог 3.84 соответствует p<0.05, 10.83 соответствует p<0.001",
+    "log_ratio": "во сколько раз (по степеням двойки) слово чаще у гонщика, чем у остальных: +1 значит вдвое чаще",
+    "direction": "over: чаще, чем у остальных; under: реже",
+    "pmi": "сила связи слов в коллокации (чем больше, тем реже слова встречаются порознь)",
+    "ll": "log-likelihood связи слов в коллокации",
+    "tscore": "t-score связи слов (только для биграмм)",
+    "tier": "надёжность статистики по объёму текста: ok, low (приблизительно), insufficient (недостаточно)",
+    "relation": "отношение упомянутого к гонщику: teammate, rival, own_team, other_team, unknown",
+    "speaker": "D: гонщик, E: инженер; определяется автоматически по тексту"
+  }
+}
