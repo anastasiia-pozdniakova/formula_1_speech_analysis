@@ -17,6 +17,7 @@
 
 # Данные
 Датасет на HuggingFace: MikCil/f1-team-radio (URL: https://huggingface.co/datasets/MikCil/f1-team-radio), CC BY 4.0 License.
+
 **Пример данных** (указаны не все столбцы)
 | driver_id | grand_prix | session_date | message_timestamp | transcription |
 |---|---|---|---|---|
@@ -60,10 +61,54 @@
 В папке ***cd*** лежат все необходимые скрипты и файлы для открытия сайта локально
 
 # Методы
-1) корпусный анализ
-3) автоматическая диаризация речи (speech diarisation), проверка по ручной разметке
-4) расрешение неоднозначности (имена)
-5) морфологическая разметка spacy
+**1) корпусный анализ**
+**2) автоматическая диаризация речи (speech diarisation), проверка по ручной разметке**
+
+В датасете нет поля «кто говорит», поэтому говорящий определяется для каждого предложения:
+правила по тексту с весами, затем сглаживание по порядку предложений в реплике.
+
+**Пример: сообщение из канала Брендона Хартли, Гран-при Абу-Даби 2018**
+
+| № | Предложение | score_E | score_D | Сработавшие правила | Итог (D/E) | Источник | Вручную |
+|---|---|---|---|---|---|---|---|
+| 0 | I touched the wall but I don't think I have damage. | 0 | 3 | I | D | rule | D |
+| 1 | Check the car. | 2 | 0 | imperative | E | rule | E |
+| 2 | Yeah, getting really weird steps with the car. | 0 | 3 | yeah_start, car_issue | D | rule | D |
+| 3 | Keep checking the data please. | 4 | 0 | imperative, request | E | rule | E |
+| 4 | Confirmed, all okay with the car on our side. | 2 | 0 | we | E | rule | E |
+
+**Пример со списком отставаний (одно предложение):**
+
+| Предложение | score_E | score_D | Сработавшие правила | Итог | Источник |
+|---|---|---|---|---|---|
+| Hamilton, eight point seven, Ewer, eight point eight, and Bottas, eight point six, Albon, nine point eight. | 10 | 0 | gap_list(4) | E | rule |
+
+3) расрешение неоднозначности (имена)
+
+4) морфологическая разметка spacy
+
+Предложение: **«Box, Brendon, box, box.»**
+
+| i | idx | text | lemma | pos | tag | morph | ent_iob | ent | is_alpha | is_stop | is_punct |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | Box | box | PROPN | NNP | Number=Sing | O |  | True | False | False |
+| 1 | 3 | , | , | PUNCT | , | PunctType=Comm | O |  | False | False | True |
+| 2 | 5 | Brendon | brendon | PROPN | NNP | Number=Sing | B | PERSON | True | False | False |
+| 3 | 12 | , | , | PUNCT | , | PunctType=Comm | O |  | False | False | True |
+| 4 | 14 | box | box | PROPN | NNP | Number=Sing | O |  | True | False | False |
+| 5 | 17 | , | , | PUNCT | , | PunctType=Comm | O |  | False | False | True |
+| 6 | 19 | box | box | NOUN | NN | Number=Sing | O |  | True | False | False |
+| 7 | 22 | . | . | PUNCT | . | PunctType=Peri | O |  | False | False | True |
+
+**Что видно на примере:**
+
+- Лемма у всех трёх «box» одна, а часть речи разная (PROPN, PROPN, NOUN). Команда «box» в радио
+  не распознаётся как глагол, поэтому для таких слов (`box`, `copy`, `mode` и др.) фильтр по
+  части речи не применяется, они считаются по лемме.
+- Имя гонщика распознано как PERSON, но имена гонщиков и команд в целом spaCy определяет
+  ненадёжно (например, «Lando» чаще получает метку ORG). Упоминания поэтому ищутся по словарю,
+  а spaCy используется только для прочих людей.
+
 6) анализ лексического разнообразия (скользящие окно)
 7) анализ ключевых слов (критерий Даннинг (G2), log ratio)
 8) коллакационный анализ (pmi, log-likelihood, t-score)
