@@ -127,8 +127,8 @@
 Нужен Python 3.10+.
 
 ```bash
-git clone https://github.com//.git
-cd 
+git clone https://github.com/anastasiia-pozdniakova/formula_1_speech_analysis.git
+cd formula_1_speech_analysis/cd
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
