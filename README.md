@@ -14,11 +14,14 @@
 
 
 # Данные
-Датасет на HuggingFace: MikCil/f1-team-radio (URL:)
+Датасет на HuggingFace: MikCil/f1-team-radio (URL: https://huggingface.co/datasets/MikCil/f1-team-radio), CC BY 4.0 License.
 
 
 # Навигация
-
+В папке development лежат тетрадки и скрипты для обработки исходного датасета, проведения всех расчетов и т.д.
+01_preparation
+02_annotation
+03_words_keyness
 
 
 # Методы
